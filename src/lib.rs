@@ -7,5 +7,6 @@
 pub mod citeweft;
 pub mod entity_model;
 pub mod layout;
+pub mod numeric_callout;
 pub mod reference_model;
 pub mod routing;

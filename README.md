@@ -54,3 +54,22 @@ prose is ignored. The model does not extract DOCX superscript runs or prove
 reference identity, first-use order, or scientific support. These encodings are
 fixture-qualified; the document adapter remains responsible for faithful source
 extraction and mapping any derived normalization back to the original document.
+
+Adapters can reuse `numeric_callout::parse_numeric_group(contents, max_members,
+allow_em_dash)` without adopting the reference model's bracket scanner or span
+format. The function parses one group's contents atomically and requires an
+explicit expansion bound and em-dash policy. CiteWeft uses `(256, false)`;
+Sourceright's existing grammar requires `(1000, true)` plus its 4096-byte input
+limit. A downstream dependency update still requires its own locked build and
+span/grammar compatibility checks; publishing this API does not qualify that
+update.
+
+## Automatic routing calibration
+
+Automatic routing rejects non-finite scores and values outside `[0, 1]`, and
+abstains if the policy threshold is outside `0..=1000` thousandths. A rejected
+score is recorded in the route trace before another eligible backend is
+considered. Manual selection remains an explicit backend choice and does not
+use automatic calibration. Valid numeric values alone do not establish that a
+calibration is suitable for a document or task.
+

@@ -319,31 +319,7 @@ fn evidence_for(value: &str, absolute_start: usize, _source: &str) -> FieldEvide
 const MAX_NUMERIC_GROUP_MEMBERS: usize = 256;
 
 fn parse_numeric_group(content: &str) -> Option<Vec<usize>> {
-    fn number(value: &str) -> Option<usize> {
-        let value = value.trim();
-        if value.is_empty() || !value.bytes().all(|b| b.is_ascii_digit()) {
-            return None;
-        }
-        value.parse::<usize>().ok().filter(|n| *n > 0)
-    }
-    let mut ordinals = Vec::new();
-    for member in content.split(',') {
-        let parts: Vec<_> = member.split(['-', '–']).collect();
-        let (first, last) = match parts.as_slice() {
-            [single] => {
-                let n = number(single)?;
-                (n, n)
-            }
-            [first, last] => (number(first)?, number(last)?),
-            _ => return None,
-        };
-        let count = last.checked_sub(first)?.checked_add(1)?;
-        if count > MAX_NUMERIC_GROUP_MEMBERS - ordinals.len() {
-            return None;
-        }
-        ordinals.extend(first..=last);
-    }
-    Some(ordinals)
+    crate::numeric_callout::parse_numeric_group(content, MAX_NUMERIC_GROUP_MEMBERS, false)
 }
 
 fn extract_numeric_callouts(
