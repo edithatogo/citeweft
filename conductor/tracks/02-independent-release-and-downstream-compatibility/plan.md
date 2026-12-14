@@ -22,7 +22,7 @@ model. Source and tests are synthetic and network-free.
   preserve manual routing and explicit fallback behavior.
 - [x] Add a shared numeric group API and regression tests with explicit member limits and em-dash
   policy; preserve CiteWeft's 256-member, hyphen/en-dash behavior and byte spans.
-- [ ] Run focused regressions and existing format, Clippy, locked test/check
+- [x] Run focused regressions and existing format, Clippy, locked test/check
   gates at the exact candidate head.
 - [ ] Qualify the actual Sourceright dependency lock and receiving checks before
   replacing its parser. Keep its 1,000-member bound and em-dash support explicit.
@@ -33,8 +33,11 @@ numeric extraction reuse remains a separate CiteWeft boundary. Rollback is a
 revert of this slice and restoration of the prior exact consumer pin.
 
 Execution evidence: Cargo and rustc are unavailable in the editing environment.
-The source regressions therefore await the repository's ordinary Actions gates;
-they are not recorded as passing. No dependency or lockfile changes are made.
+Ordinary [CI run 49297022859](https://github.com/edithatogo/citeweft/actions/runs/49297022859)
+passed at `8eca252866de1b16ef9671309c84391ac0732309`: formatting, Clippy,
+27 tests, locked check, candidate packaging, workflow harness and audit/deny.
+The [privacy run](https://github.com/edithatogo/citeweft/actions/runs/49297022879)
+also passed at that head. No dependency or lockfile changes are made.
 Sourceright adoption is blocked on genuine locked qualification: this base uses
 sha2 0.11, its consumer still uses sha2 0.10, and the consumer's existing duplicate
 dependency gate must remain intact. Sourceright PR #166 owns that dependency
