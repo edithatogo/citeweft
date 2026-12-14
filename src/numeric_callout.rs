@@ -25,8 +25,7 @@ pub fn parse_numeric_group(
 
     let mut ordinals = Vec::new();
     for member in content.split(',') {
-        let mut parts =
-            member.split(|ch| ch == '-' || ch == '–' || (allow_em_dash && ch == '—'));
+        let mut parts = member.split(|ch| ch == '-' || ch == '–' || (allow_em_dash && ch == '—'));
         let first = number(parts.next()?)?;
         let last = match parts.next() {
             Some(last) => number(last)?,

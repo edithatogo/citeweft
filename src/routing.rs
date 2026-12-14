@@ -506,7 +506,10 @@ mod tests {
                     value,
                 }),
             ));
-            assert_eq!(route(&request).accepted_backend, Some(BackendKind::NativeFast));
+            assert_eq!(
+                route(&request).accepted_backend,
+                Some(BackendKind::NativeFast)
+            );
         }
     }
 
