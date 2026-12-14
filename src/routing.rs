@@ -196,6 +196,14 @@ fn manual_route(request: &RouteRequest, cache_key: String) -> RouteTrace {
 }
 
 fn auto_route(request: &RouteRequest, cache_key: String) -> RouteTrace {
+    if request.policy.minimum_calibrated_score_millis > 1000 {
+        return abstained(
+            request,
+            cache_key,
+            "automatic calibration threshold must be between 0 and 1000",
+            Vec::new(),
+        );
+    }
     let priority = [
         BackendKind::NativeFast,
         BackendKind::NativeAccurate,
@@ -229,6 +237,14 @@ fn auto_route(request: &RouteRequest, cache_key: String) -> RouteTrace {
             continue;
         }
         if let Some(score) = &availability.calibrated_score {
+            if !score.value.is_finite() || !(0.0..=1.0).contains(&score.value) {
+                attempts.push(attempt(
+                    availability,
+                    AttemptOutcome::Rejected,
+                    "invalid_calibration_score",
+                ));
+                continue;
+            }
             if score.task != request.policy.auto_task {
                 attempts.push(attempt(
                     availability,
@@ -442,6 +458,87 @@ mod tests {
         let trace = route(&request);
         assert_eq!(trace.accepted_backend, Some(BackendKind::NativeFast));
         assert_eq!(trace.attempts[0].outcome, AttemptOutcome::Selected);
+    }
+
+    #[test]
+    fn auto_rejects_invalid_scores_and_only_selects_a_valid_fallback() {
+        for value in [f32::NAN, f32::INFINITY, f32::NEG_INFINITY, -0.01, 1.01] {
+            let mut request = request(RouteMode::Auto);
+            request.available_backends.push(available(
+                BackendKind::NativeFast,
+                Some(CalibrationScore {
+                    task: request.policy.auto_task.clone(),
+                    calibration_id: "cal-v1".to_string(),
+                    value,
+                }),
+            ));
+            let rejected = route(&request);
+            assert_eq!(rejected.decision, RouteDecision::Abstained, "{value}");
+            assert_eq!(rejected.accepted_backend, None);
+            assert_eq!(rejected.attempts[0].outcome, AttemptOutcome::Rejected);
+            assert_eq!(rejected.attempts[0].reason, "invalid_calibration_score");
+
+            request.available_backends.push(available(
+                BackendKind::NativeAccurate,
+                Some(CalibrationScore {
+                    task: request.policy.auto_task.clone(),
+                    calibration_id: "cal-v1".to_string(),
+                    value: 0.95,
+                }),
+            ));
+            let fallback = route(&request);
+            assert_eq!(fallback.accepted_backend, Some(BackendKind::NativeAccurate));
+            assert_eq!(fallback.attempts[0].outcome, AttemptOutcome::Rejected);
+            assert_eq!(fallback.attempts[1].outcome, AttemptOutcome::Selected);
+        }
+    }
+
+    #[test]
+    fn auto_accepts_valid_score_and_threshold_endpoints() {
+        for (value, threshold) in [(0.0, 0), (1.0, 1000)] {
+            let mut request = request(RouteMode::Auto);
+            request.policy.minimum_calibrated_score_millis = threshold;
+            request.available_backends.push(available(
+                BackendKind::NativeFast,
+                Some(CalibrationScore {
+                    task: request.policy.auto_task.clone(),
+                    calibration_id: "cal-v1".to_string(),
+                    value,
+                }),
+            ));
+            assert_eq!(route(&request).accepted_backend, Some(BackendKind::NativeFast));
+        }
+    }
+
+    #[test]
+    fn invalid_auto_threshold_abstains_even_with_unscored_grobid_fallback() {
+        let mut request = request(RouteMode::Auto);
+        request.policy.minimum_calibrated_score_millis = 1001;
+        request
+            .available_backends
+            .push(available(BackendKind::Grobid, None));
+        let trace = route(&request);
+        assert_eq!(trace.decision, RouteDecision::Abstained);
+        assert_eq!(trace.accepted_backend, None);
+        assert!(trace.attempts.is_empty());
+        assert!(trace.decision_reason.contains("between 0 and 1000"));
+    }
+
+    #[test]
+    fn manual_selection_does_not_use_automatic_calibration() {
+        let mut request = request(RouteMode::Manual);
+        request.policy.minimum_calibrated_score_millis = 1001;
+        request.available_backends.push(available(
+            BackendKind::NativeFast,
+            Some(CalibrationScore {
+                task: request.policy.auto_task.clone(),
+                calibration_id: "cal-v1".to_string(),
+                value: f32::NAN,
+            }),
+        ));
+        let trace = route(&request);
+        assert_eq!(trace.accepted_backend, Some(BackendKind::NativeFast));
+        assert_eq!(trace.attempts[0].reason, "manual_selection");
     }
 
     #[test]
