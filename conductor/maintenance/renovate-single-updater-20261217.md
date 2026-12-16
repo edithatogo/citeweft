@@ -19,14 +19,32 @@ Actual Renovate updates [#35](https://github.com/edithatogo/citeweft/pull/35),
 | Dependency surface | Existing bot observation |
 | --- | --- |
 | `Cargo.toml` and its lock | `cargo`, four declared dependencies |
-| `.github/workflows/ci.yml` | `github-actions`, 12 action references |
-| `.github/workflows/privacy-secrets.yml` | `github-actions`, two actions and Ubuntu runner |
+| `.github/workflows/ci.yml` | `github-actions`, all 12 action references |
+| `.github/workflows/privacy-secrets.yml` | `github-actions`, two of three action references and Ubuntu runner; managed exception below |
 | `.gitmodules` | `git-submodules`, Conductor submodule |
 | `rust-toolchain.toml` | `rust-toolchain`, stable Rust channel |
 
-The removed `.github/dependabot.yml` declared only Cargo and GitHub Actions;
-both replacement manager surfaces have successful hosted Renovate evidence.
-The repository continues to inherit `github>edithatogo/renovate-config`.
+The removed `.github/dependabot.yml` declared only Cargo and GitHub Actions.
+Renovate's hosted dashboard covers the Cargo declarations and 14 of 15 action
+reference occurrences. The remaining action is an explicit centrally managed
+pin, not an automatically tracked Renovate dependency:
+`edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c`.
+
+The [shared privacy standard at `f5ddb9438ee5fcd2583fb256549cc3a477a1d3af`](https://github.com/edithatogo/repository-standards/blob/f5ddb9438ee5fcd2583fb256549cc3a477a1d3af/docs/privacy-secrets-standard.md)
+assigns its updates to behavioral tests, checksum/hash-lock review, a canary
+and explicit consumer-pin updates. Its source blob is
+`d070b010af277fde79d0afb7e8b253768e08411f`. That central qualification process
+remains the owner of this immutable pin. Neither a floating branch annotation
+nor a newly enabled automatic digest update is introduced here.
+
+Renovate's [GitHub Actions manager](https://docs.renovatebot.com/modules/manager/github-actions/)
+disables bare SHAs without version information by default. The pinned
+44.166.0 extractor source records this as `unversioned-reference`, consistent
+with the observed dashboard omission. A workflow appearing in the dashboard
+does not establish coverage of every reference inside it. This bounded
+retirement records the managed-pin exception and does not claim complete
+automatic dependency coverage. The repository continues to inherit the
+canonical `github>edithatogo/renovate-config` preset.
 
 The earlier five-manifest inventory was incomplete: `.pre-commit-config.yaml`
 also contains updateable hook revisions. This package explicitly enables the
@@ -77,7 +95,9 @@ The completed local checks used official release binaries whose archive
 SHA-256 values were verified against GitHub's release metadata. That interrupted
 build is preserved as an incomplete attempt, not a passing test.
 
-Renovate 44.166.0's strict repository-config validator accepts this candidate.
+The shared workflow's pinned Renovate 44.166.0 baseline accepts this candidate
+with its strict repository-config validator. This does not establish the
+current hosted Renovate version.
 Its local optional RE2 module was unavailable and fell back to RegExp; no
 new regular expression is introduced here, and regex qualification is not
 claimed. The native pre-commit extractor also detected both declared hook
