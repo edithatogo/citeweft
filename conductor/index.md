@@ -8,3 +8,4 @@ govern future implementation, validation, release, and downstream migration.
 - [Tech stack](tech-stack.md)
 - [Workflow](workflow.md)
 - [Tracks](tracks.md)
+- [Renovate single-updater maintenance](maintenance/renovate-single-updater-20261217.md)
