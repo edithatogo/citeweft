@@ -1,0 +1,978 @@
+[
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M1.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26551272/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M1.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20228401/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M1.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18378519/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M1.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34491661/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M2.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26039521/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M2.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36876740/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M2.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30415628/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M2.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33190147/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M3.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19717844/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M3.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24251359/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M3.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21309657/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M3.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32865374/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M4.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34758252/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M4.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38320489/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M4.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38587237/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M4.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33200892/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M5.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32227755/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M5.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17387127/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M5.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29103656/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "three-briefs",
+    "project": "M",
+    "case": "M5.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38015442/",
+    "locator": "Original report. Abstract methods and results or findings. Additional links identify supplementary checks."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M1.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26378978/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M1.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28605608/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M1.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30415602/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M1.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32966714/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M2.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33264825/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M2.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34449181/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M2.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35023547/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M2.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41780000/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M3.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23803136/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M3.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29766750/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M3.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32668111/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M3.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38157499/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M4.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29129157/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M4.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29364767/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M4.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36762865/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M4.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36762852/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M5.1",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33625476/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M5.2",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33755728/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M5.3",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37840095/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "long-session",
+    "project": "M",
+    "case": "M5.4",
+    "role": "source",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38078870/",
+    "locator": "Original abstract. Methods and results or findings."
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/",
+    "locator": "MITRA-FR abstract, methods and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-2",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31476260/",
+    "locator": "MITRA-FR 2 years, methods and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/",
+    "locator": "COAPT abstract, methods and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-4",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36357085/",
+    "locator": "COAPT hospitalisations, results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-5",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33632476/",
+    "locator": "COAPT 3 years, results and conclusions"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-6",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33533873/",
+    "locator": "COAPT orifice area and volume analysis, design and conclusions"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M1-7",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39216092/",
+    "locator": "RESHAPE-HF2 abstract, methods and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M2-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37952132/",
+    "locator": "ARTESiA results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M2-2",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37622677/",
+    "locator": "NOAH-AFNET 6 endpoints and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M2-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34469766/",
+    "locator": "LOOP findings"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M2-4",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39862882/",
+    "locator": "ARTESiA prior stroke/TIA subgroup"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M2-5",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39190564/",
+    "locator": "NOAH prior stroke/TIA"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18539917/",
+    "locator": "ACCORD results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-2",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26822326/",
+    "locator": "ACCORDION cumulative results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18539916/",
+    "locator": "ADVANCE glucose assignment"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-4",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25234206/",
+    "locator": "ADVANCE-ON glucose findings"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-5",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19092145/",
+    "locator": "VADT initial composite"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-6",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26039600/",
+    "locator": "VADT intermediate analysis"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M3-7",
+    "role": "follow-up",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31167051/",
+    "locator": "VADT 15-year report"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M4-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29385358/",
+    "locator": "CASTLE-AF methods and results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M4-2",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30874766/",
+    "locator": "CABANA ITT"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M4-3",
+    "role": "analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33554614/",
+    "locator": "CABANA heart failure subset"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M4-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35313733/",
+    "locator": "RAFT-AF results"
+  },
+  {
+    "edition": "open-research",
+    "project": "M",
+    "case": "M4-5",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37634135/",
+    "locator": "CASTLE-HTx results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M5-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30883058/",
+    "locator": "PARTNER 3, methods and results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M5-2",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37874020/",
+    "locator": "PARTNER 3 five years"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M5-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30883053/",
+    "locator": "Evolut Low Risk primary endpoint"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M5-4",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40158212/",
+    "locator": "Evolut five years"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M5-5",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38321820/",
+    "locator": "NOTION ten years"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M6-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22920912/",
+    "locator": "IABP-SHOCK II results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M6-2",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30586721/",
+    "locator": "IABP-SHOCK II six years"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M6-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37634145/",
+    "locator": "ECLS-SHOCK results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M6-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38587239/",
+    "locator": "DanGer-Shock results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M6-5",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27810347/",
+    "locator": "IMPRESS methods and results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M6-6",
+    "role": "document",
+    "url": "https://www.acc.org/latest-in-cardiology/clinical-trials/2024/04/05/04/44/danger-shock",
+    "locator": "ACC trial summary, exclusions"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M7-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23991625/",
+    "locator": "PRAMI results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M7-2",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25766941/",
+    "locator": "CvLPRIT methods and results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M7-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31475795/",
+    "locator": "COMPLETE first co-primary"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M7-4",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33999545/",
+    "locator": "FLOWER-MI results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M7-5",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29083953/",
+    "locator": "CULPRIT-SHOCK results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M8-1",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33560322/",
+    "locator": "REALITY noninferiority analysis"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M8-2",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35612990/",
+    "locator": "REALITY economic evaluation, one year"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M8-3",
+    "role": "trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37952133/",
+    "locator": "MINT results"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M8-4",
+    "role": "extension",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39221566/",
+    "locator": "MINT six months, mortality"
+  },
+  {
+    "edition": "batched",
+    "project": "M",
+    "case": "M8-5",
+    "role": "pool",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39714935/",
+    "locator": "Individual data, Table 1 and outcomes"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M1",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27544377/",
+    "locator": "Randomised arms and day-14 response"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M2",
+    "role": "direct",
+    "url": "https://broomedocs.com/wp-content/uploads/2017/01/VAPOUR.pdf",
+    "locator": "Table 2, observed denominators at day 14"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M3",
+    "role": "direct",
+    "url": "https://www.bmj.com/content/361/bmj.k1551",
+    "locator": "Results, analgesic use and discussion of the two sham techniques"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M4",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32170438/",
+    "locator": "Questionnaires at day 14 for fractures at most three weeks old"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M5",
+    "role": "direct",
+    "url": "https://www.bmj.com/content/343/bmj.d3952",
+    "locator": "Recent and severe subsets, table 5 opioid analysis"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M6",
+    "role": "direct",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7964994/",
+    "locator": "Results, pain at days 1 and 3"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M7",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37462495",
+    "locator": "12-month pain and disability results"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M8",
+    "role": "review",
+    "url": "https://researchopenworld.com/wp-content/uploads/2019/09/IJOT-19-124_Emil-Jesper-Hansen.pdf",
+    "locator": "Methods and results, forward bending versus rest. Six exclusions after randomisation."
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M9",
+    "role": "review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30941490/",
+    "locator": "Radiographic outcome defined as at least 4 mm"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M10",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517304/",
+    "locator": "Subgroup analysis and response on the duration classification"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M11",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7286037/",
+    "locator": "Dispute over prepublication VERTOS IV dates and eligibility"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M12",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458567/",
+    "locator": "Combined 12-month high-pain counts"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M13",
+    "role": "review",
+    "url": "https://www.msac.gov.au/sites/default/files/documents/1466%2520Final%2520PSD_Apr2020.pdf",
+    "locator": "3 April 2020, public funding advice and prospective registry recommendation"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M14",
+    "role": "review",
+    "url": "https://www.bag.admin.ch/dam/fr/sd-web/KHh7Yv7NS336/h0036vpkp-hta-report.pdf",
+    "locator": "Budget impact of replacing procedures with conservative care, 2020–24"
+  },
+  {
+    "edition": "exploratory",
+    "project": "M",
+    "case": "M15",
+    "role": "review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5941218/",
+    "locator": "Post hoc outcomes, Kaplan–Meier analysis, baseline opioid imbalance"
+  },
+  {
+    "edition": "contradictions",
+    "project": "M",
+    "case": "M1",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36214590/",
+    "locator": "NordICC ten-year publication"
+  },
+  {
+    "edition": "contradictions",
+    "project": "M",
+    "case": "M2",
+    "role": "direct",
+    "url": "https://www.nejm.org/doi/10.1056/NEJMoa2208375",
+    "locator": "NordICC Table S4 and Figure S4"
+  },
+  {
+    "edition": "contradictions",
+    "project": "M",
+    "case": "M3",
+    "role": "direct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40158525/",
+    "locator": "COLONPREV ten-year results"
+  },
+  {
+    "edition": "contradictions",
+    "project": "M",
+    "case": "M4",
+    "role": "review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40278966/",
+    "locator": "Instrumental variable reanalysis"
+  },
+  {
+    "edition": "contradictions",
+    "project": "M",
+    "case": "M5",
+    "role": "review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22723185/",
+    "locator": "Trial protocol and interim analysis plan"
+  },
+  {
+    "edition": "contradictions",
+    "project": "M",
+    "case": "M6",
+    "role": "review",
+    "url": "https://www.worldendo.org/assets-craft/pdf/committee/colorectal-cancer/CRC-Berlin-2025/Plenary-preentations/Session-1_1_Castells_Plenary.pdf",
+    "locator": "Castells, 2025 investigator presentation, per-protocol analysis"
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M1W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29347874/",
+    "locator": "Adjunctive Glucocorticoid Therapy in Patients with Septic Shock."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M1W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29490185/",
+    "locator": "Hydrocortisone plus Fludrocortisone for Adults with Septic Shock."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M1D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35709019/",
+    "locator": "Restriction of Intravenous Fluid in ICU Patients with Septic Shock."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M1D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36688507/",
+    "locator": "Early Restrictive or Liberal Fluid Management for Sepsis-Induced Hypotension."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M2W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24635770/",
+    "locator": "High versus low blood-pressure target in patients with septic shock."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M2W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32049269/",
+    "locator": "Effect of Reduced Exposure to Vasopressors on 90-Day Mortality in Older Critically Ill Patients With Vasodilatory Hypotension: A Randomized Clinical Trial."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M2D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23688302/",
+    "locator": "Prone positioning in severe acute respiratory distress syndrome."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M2D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29791822/",
+    "locator": "Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M3W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27181456/",
+    "locator": "Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M3W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32668114/",
+    "locator": "Timing of Initiation of Renal-Replacement Therapy in Acute Kidney Injury."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M3D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30772908/",
+    "locator": "Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate Levels on 28-Day Mortality Among Patients With Septic Shock: The ANDROMEDA-SHOCK Randomized Clinical Trial."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M3D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30704260/",
+    "locator": "Early Use of Norepinephrine in Septic Shock Resuscitation (CENSER). A Randomized Trial."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M4W1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29485925/",
+    "locator": "Balanced Crystalloids versus Saline in Critically Ill Adults."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M4W2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35041780/",
+    "locator": "Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M4D1",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34133859/",
+    "locator": "Hypothermia versus Normothermia after Out-of-Hospital Cardiac Arrest."
+  },
+  {
+    "edition": "independent",
+    "project": "M",
+    "case": "M4D2",
+    "role": "bibliography",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31577396/",
+    "locator": "Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm."
+  }
+]

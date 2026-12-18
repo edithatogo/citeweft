@@ -1,0 +1,48 @@
+Venkatesh B. Adjunctive Glucocorticoid Therapy in Patients with Septic Shock. 2018. doi:10.1056/nejmoa1705835. PMID: 29347874.
+Annane D. Hydrocortisone plus Fludrocortisone for Adults with Septic Shock. 2018. doi:10.1056/nejmoa1705716. PMID: 29490185.
+Meyhoff TS. Restriction of Intravenous Fluid in ICU Patients with Septic Shock. 2022. doi:10.1056/nejmoa2202707. PMID: 35709019.
+National Heart. Early Restrictive or Liberal Fluid Management for Sepsis-Induced Hypotension. 2023. doi:10.1056/nejmoa2212663. PMID: 36688507.
+Asfar P. High versus low blood-pressure target in patients with septic shock. 2014. doi:10.1056/nejmoa1312173. PMID: 24635770.
+Lamontagne F. Effect of Reduced Exposure to Vasopressors on 90-Day Mortality in Older Critically Ill Patients With Vasodilatory Hypotension: A Randomized Clinical Trial. 2020. doi:10.1001/jama.2020.0930. PMID: 32049269.
+Guérin C. Prone positioning in severe acute respiratory distress syndrome. 2013. doi:10.1056/nejmoa1214103. PMID: 23688302.
+Combes A. Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome. 2018. doi:10.1056/nejmoa1800385. PMID: 29791822.
+Gaudry S. Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit. 2016. doi:10.1056/nejmoa1603017. PMID: 27181456.
+STARRT-AKI Investigators. Timing of Initiation of Renal-Replacement Therapy in Acute Kidney Injury. 2020. doi:10.1056/nejmoa2000741. PMID: 32668114.
+Hernández G. Effect of a Resuscitation Strategy Targeting Peripheral Perfusion Status vs Serum Lactate Levels on 28-Day Mortality Among Patients With Septic Shock: The ANDROMEDA-SHOCK Randomized Clinical Trial. 2019. doi:10.1001/jama.2019.0071. PMID: 30772908.
+Permpikul C. Early Use of Norepinephrine in Septic Shock Resuscitation (CENSER). A Randomized Trial. 2019. doi:10.1164/rccm.201806-1034oc. PMID: 30704260.
+Semler MW. Balanced Crystalloids versus Saline in Critically Ill Adults. 2018. doi:10.1056/nejmoa1711584. PMID: 29485925.
+Finfer S. Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults. 2022. doi:10.1056/nejmoa2114464. PMID: 35041780.
+Dankiewicz J. Hypothermia versus Normothermia after Out-of-Hospital Cardiac Arrest. 2021. doi:10.1056/nejmoa2100591. PMID: 34133859.
+Lascarrou JB. Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm. 2019. doi:10.1056/nejmoa1906661. PMID: 31577396.
+Howard JF. Safety and efficacy of eculizumab in anti-acetylcholine receptor antibody-positive refractory generalised myasthenia gravis (REGAIN): a phase 3, randomised, double-blind, placebo-controlled, multicentre study. 2017. doi:10.1016/s1474-4422(17)30369-1. PMID: 29066163.
+Howard JF. Safety, efficacy, and tolerability of efgartigimod in patients with generalised myasthenia gravis (ADAPT): a multicentre, randomised, placebo-controlled, phase 3 trial. 2021. doi:10.1016/s1474-4422(21)00159-9. PMID: 34146511.
+Pittock SJ. Eculizumab in Aquaporin-4-Positive Neuromyelitis Optica Spectrum Disorder. 2019. doi:10.1056/nejmoa1900866. PMID: 31050279.
+Cree BAC. Inebilizumab for the treatment of neuromyelitis optica spectrum disorder (N-MOmentum): a double-blind, randomised placebo-controlled phase 2/3 trial. 2019. doi:10.1016/s0140-6736(19)31817-3. PMID: 31495497.
+Pulido T. Macitentan and morbidity and mortality in pulmonary arterial hypertension. 2013. doi:10.1056/nejmoa1213917. PMID: 23984728.
+Sitbon O. Selexipag for the Treatment of Pulmonary Arterial Hypertension. 2015. doi:10.1056/nejmoa1503184. PMID: 26699168.
+Hoeper MM. Phase 3 Trial of Sotatercept for Treatment of Pulmonary Arterial Hypertension. 2023. doi:10.1056/nejmoa2213558. PMID: 36877098.
+Humbert M. Sotatercept in Patients with Pulmonary Arterial Hypertension at High Risk for Death. 2025. doi:10.1056/nejmoa2415160. PMID: 40167274.
+Banerji A. Effect of Lanadelumab Compared With Placebo on Prevention of Hereditary Angioedema Attacks: A Randomized Clinical Trial. 2018. doi:10.1001/jama.2018.16773. PMID: 30480729.
+Zuraw B. Oral once-daily berotralstat for the prevention of hereditary angioedema attacks: A randomized, double-blind, placebo-controlled phase 3 trial. 2020. doi:10.1016/j.jaci.2020.10.015. PMID: 33098856.
+Oldenburg J. Emicizumab Prophylaxis in Hemophilia A with Inhibitors. 2017. doi:10.1056/nejmoa1703068. PMID: 28691557.
+Mahlangu J. Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors. 2018. doi:10.1056/nejmoa1803550. PMID: 30157389.
+Lynch DR. Safety and Efficacy of Omaveloxolone in Friedreich Ataxia (MOXIe Study). 2020. doi:10.1002/ana.25934. PMID: 33068037.
+Lynch DR. A phase 3, double-blind, placebo-controlled trial of idebenone in friedreich ataxia. 2010. doi:10.1001/archneurol.2010.168. PMID: 20697044.
+Franz DN. Efficacy and safety of everolimus for subependymal giant cell astrocytomas associated with tuberous sclerosis complex (EXIST-1): a multicentre, randomised, placebo-controlled phase 3 trial. 2012. doi:10.1016/s0140-6736(12)61134-9. PMID: 23158522.
+Bissler JJ. Everolimus for angiomyolipoma associated with tuberous sclerosis complex or sporadic lymphangioleiomyomatosis (EXIST-2): a multicentre, randomised, double-blind, placebo-controlled trial. 2013. doi:10.1016/s0140-6736(12)61767-x. PMID: 23312829.
+Wu YL. Osimertinib in Resected EGFR -Mutated Non-Small-Cell Lung Cancer. 2020. doi:10.1056/nejmoa2027071. PMID: 32955177.
+Wu YL. Alectinib in Resected ALK -Positive Non-Small-Cell Lung Cancer. 2024. doi:10.1056/nejmoa2310532. PMID: 38598794.
+Wakelee H. Perioperative Pembrolizumab for Early-Stage Non-Small-Cell Lung Cancer. 2023. doi:10.1056/nejmoa2302983. PMID: 37272513.
+Forde PM. Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer. 2022. doi:10.1056/nejmoa2202170. PMID: 35403841.
+Luke JJ. Pembrolizumab versus placebo as adjuvant therapy in completely resected stage IIB or IIC melanoma (KEYNOTE-716): a randomised, double-blind, phase 3 trial. 2022. doi:10.1016/s0140-6736(22)00562-1. PMID: 35367007.
+Kirkwood JM. Adjuvant nivolumab in resected stage IIB/C melanoma: primary results from the randomized, phase 3 CheckMate 76K trial. 2023. doi:10.1038/s41591-023-02583-2. PMID: 37845511.
+Johnston SRD. Abemaciclib Combined With Endocrine Therapy for the Adjuvant Treatment of HR+, HER2-, Node-Positive, High-Risk, Early Breast Cancer (monarchE). 2020. doi:10.1200/jco.20.02514. PMID: 32954927.
+Slamon D. Ribociclib plus Endocrine Therapy in Early Breast Cancer. 2024. doi:10.1056/nejmoa2305488. PMID: 38507751.
+Choueiri TK. Adjuvant Pembrolizumab after Nephrectomy in Renal-Cell Carcinoma. 2021. doi:10.1056/nejmoa2106391. PMID: 34407342.
+Pal SK. Adjuvant atezolizumab versus placebo for patients with renal cell carcinoma at increased risk of recurrence following resection (IMmotion010): a multicentre, randomised, double-blind, phase 3 trial. 2022. doi:10.1016/s0140-6736(22)01658-0. PMID: 36099926.
+Bajorin DF. Adjuvant Nivolumab versus Placebo in Muscle-Invasive Urothelial Carcinoma. 2021. doi:10.1056/nejmoa2034442. PMID: 34077643.
+Bellmunt J. Adjuvant atezolizumab versus observation in muscle-invasive urothelial carcinoma (IMvigor010): a multicentre, open-label, randomised, phase 3 trial. 2021. doi:10.1016/s1470-2045(21)00004-8. PMID: 33721560.
+Eskander RN. Pembrolizumab plus Chemotherapy in Advanced Endometrial Cancer. 2023. doi:10.1056/nejmoa2302312. PMID: 36972022.
+Mirza MR. Dostarlimab for Primary Advanced or Recurrent Endometrial Cancer. 2023. doi:10.1056/nejmoa2216334. PMID: 36972026.
+Moore K. Maintenance Olaparib in Patients with Newly Diagnosed Advanced Ovarian Cancer. 2018. doi:10.1056/nejmoa1810858. PMID: 30345884.
+Ray-Coquard I. Olaparib plus Bevacizumab as First-Line Maintenance in Ovarian Cancer. 2019. doi:10.1056/nejmoa1911361. PMID: 31851799.
