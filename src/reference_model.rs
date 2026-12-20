@@ -455,7 +455,10 @@ mod tests {
                 reference.fields.title.as_ref(),
                 reference.fields.year.as_ref(),
                 reference.fields.doi.as_ref(),
-            ].into_iter().flatten() {
+            ]
+            .into_iter()
+            .flatten()
+            {
                 assert_eq!(
                     text.get(evidence.span.start..evidence.span.end),
                     Some(evidence.span.text.as_str()),
