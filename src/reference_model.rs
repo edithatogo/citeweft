@@ -319,31 +319,7 @@ fn evidence_for(value: &str, absolute_start: usize, _source: &str) -> FieldEvide
 const MAX_NUMERIC_GROUP_MEMBERS: usize = 256;
 
 fn parse_numeric_group(content: &str) -> Option<Vec<usize>> {
-    fn number(value: &str) -> Option<usize> {
-        let value = value.trim();
-        if value.is_empty() || !value.bytes().all(|b| b.is_ascii_digit()) {
-            return None;
-        }
-        value.parse::<usize>().ok().filter(|n| *n > 0)
-    }
-    let mut ordinals = Vec::new();
-    for member in content.split(',') {
-        let parts: Vec<_> = member.split(['-', '–']).collect();
-        let (first, last) = match parts.as_slice() {
-            [single] => {
-                let n = number(single)?;
-                (n, n)
-            }
-            [first, last] => (number(first)?, number(last)?),
-            _ => return None,
-        };
-        let count = last.checked_sub(first)?.checked_add(1)?;
-        if count > MAX_NUMERIC_GROUP_MEMBERS - ordinals.len() {
-            return None;
-        }
-        ordinals.extend(first..=last);
-    }
-    Some(ordinals)
+    crate::numeric_callout::parse_numeric_group(content, MAX_NUMERIC_GROUP_MEMBERS, false)
 }
 
 fn extract_numeric_callouts(
@@ -431,6 +407,52 @@ mod tests {
     use super::*;
 
     const FIXTURE: &str = "A claim [1].\n\nReferences:\n[1] Ada Lovelace. (2026). A fixture reference. Fixture Journal. doi:10.1000/fixture.";
+
+    #[test]
+    fn unicode_and_crlf_sources_keep_all_reference_evidence_byte_exact() {
+        for prefix in ["", "Māori 🧬", "Café", "São Paulo"] {
+            let text = format!(
+                "{prefix} claim [1].\r\n\r\nReferences:\r\n[1] Ada Lovelace. (2026). {prefix} provenance study. doi:10.1000/fixture."
+            );
+            let report = DeterministicReferenceModel::default()
+                .extract(text.as_bytes())
+                .expect("extract synthetic reference");
+            assert_eq!(report.references.len(), 1, "{prefix}");
+            assert_eq!(report.callouts.len(), 1, "{prefix}");
+
+            let reference = &report.references[0];
+            assert_eq!(
+                text.get(reference.span.start..reference.span.end),
+                Some(reference.span.text.as_str()),
+                "{prefix}: reference span"
+            );
+            for evidence in [
+                reference.fields.authors.as_ref(),
+                reference.fields.title.as_ref(),
+                reference.fields.year.as_ref(),
+                reference.fields.doi.as_ref(),
+            ]
+            .into_iter()
+            .flatten()
+            {
+                assert_eq!(
+                    text.get(evidence.span.start..evidence.span.end),
+                    Some(evidence.span.text.as_str()),
+                    "{prefix}: field evidence span"
+                );
+            }
+            let callout = &report.callouts[0];
+            assert_eq!(
+                text.get(callout.span.start..callout.span.end),
+                Some(callout.surface.as_str()),
+                "{prefix}: callout span"
+            );
+
+            let json = serde_json::to_vec(&report).expect("serialize");
+            let decoded: ReferenceModelReport = serde_json::from_slice(&json).expect("deserialize");
+            assert_eq!(decoded, report);
+        }
+    }
 
     #[test]
     fn deterministic_model_segments_fields_and_links_callout() {

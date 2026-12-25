@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>edithatogo/renovate-config"
+  ],
+  "pre-commit": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Keep derive dependencies together to satisfy the duplicate dependency gate",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["serde", "thiserror"],
+      "groupName": "Rust derive dependencies"
+    }
+  ]
+}
