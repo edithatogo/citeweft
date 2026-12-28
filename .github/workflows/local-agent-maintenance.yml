@@ -28,7 +28,8 @@ on:
         type: boolean
         default: false
 
-permissions: {}
+permissions:
+  contents: none
 
 concurrency:
   group: local-agent-maintenance-caller-${{ github.ref }}
