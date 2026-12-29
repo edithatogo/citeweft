@@ -1,0 +1,40 @@
+name: Diag privacy exact
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate compute harness fuzz HF
+        run: |
+          pwsh -File scripts/check-workflow-harness.ps1; echo HARNESS_EXIT:$?
+          pip install -q presidio-analyzer tldextract
+          for r in repository-standards archive-govt-nz closer-to-whom dapane CiteLattice digitalequity; do git clone -q --depth 1 https://github.com/edithatogo/$r.git /tmp/$r || echo CLONEFAIL $r; done
+          cat /tmp/CiteLattice/.github/workflows/fuzz.yml
+          grep -n -B5 -A15 verify_seifa /tmp/digitalequity/.github/workflows/publish-hf-dataset.yml | head -n 80
+          python3 - <<'PY'
+          import sys,json,hashlib,subprocess,pathlib
+          sys.path.insert(0,'/tmp/repository-standards/scripts')
+          import privacy_scan as ps
+          recs=ps.build_recognizers()
+          want={'archive-govt-nz':{40,43},'closer-to-whom':{6,15},'dapane':{310,441,579}}
+          for repo,lines in want.items():
+              root=pathlib.Path('/tmp')/repo
+              for p in root.rglob('*'):
+                  if not p.is_file() or '.git' in p.parts or p.stat().st_size>2000000: continue
+                  try: text=p.read_text()
+                  except Exception: continue
+                  for rec in recs:
+                      try: results=rec.analyze(text=text,entities=rec.supported_entities)
+                      except Exception: continue
+                      for r in results or []:
+                          if r.entity_type not in ('AU_TFN','PHONE_NUMBER'): continue
+                          line=text.count(chr(10),0,r.start)+1
+                          if line not in lines: continue
+                          rel=str(p.relative_to(root))
+                          blob=subprocess.check_output(['git','-C',str(root),'rev-parse',f'HEAD:{rel}'],text=True).strip()
+                          nl=[i for i,c in enumerate(text) if c==chr(10)]
+                          e={'blob':blob,'path':rel,'entity':r.entity_type,'line':line,'start':r.start,'end':r.end,'value_sha256':hashlib.sha256(text[r.start:r.end].encode()).hexdigest(),'line_sha256':ps.reviewed_line_digest(text,nl,line),'profile':'repository','reason':'Exact reviewed false positive: synthetic/public test or receipt data, no personal data.','repository':f'edithatogo/{repo}','evidence_urls':[f'https://github.com/edithatogo/{repo}/blob/main/{rel}#L{line}']}
+                          print('ENTRY',json.dumps(e,sort_keys=True),flush=True)
+          PY
