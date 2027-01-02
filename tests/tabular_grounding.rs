@@ -119,6 +119,125 @@ fn grounds_html_tables_with_colspan_and_exact_byte_spans() {
 }
 
 #[test]
+fn grounds_html_table_footnotes_with_exact_byte_spans() {
+    let html = r#"<table>
+<thead><tr><th>Area</th><th colspan="2">Rate per 100,000</th></tr></thead>
+<tbody>
+<tr><td>North</td><td>22.5 [20.1, 25.0] *</td><td>n.a.</td></tr>
+</tbody>
+<tfoot><tr><td colspan="3">* High RSE (>25%); interpret with caution.</td></tr></tfoot>
+</table>
+† Series break due to survey redefinition.
+"#;
+    let res = ground_html_tables(html).expect("valid html with tfoot");
+    assert_eq!(res.format, TabularFormat::Html);
+    for cell in &res.cells {
+        assert_eq!(&html[cell.byte_start..cell.byte_end], cell.raw_text);
+    }
+    let star = res
+        .footnotes
+        .iter()
+        .find(|f| f.row_index == 1 && f.col_index == 1 && f.symbol == "*")
+        .expect("star footnote linked from tfoot");
+    assert_eq!(star.kind, FootnoteMarkerKind::HighRse);
+    assert_eq!(
+        star.definition_text.as_deref(),
+        Some("High RSE (>25%); interpret with caution.")
+    );
+    let ds = star.definition_byte_start.expect("def start");
+    let de = star.definition_byte_end.expect("def end");
+    assert_eq!(&html[ds..de], "* High RSE (>25%); interpret with caution.");
+    // tfoot cells must not produce self-referencing footnote entries
+    assert!(
+        res.footnotes.iter().all(|f| f.row_index != 2),
+        "tfoot row must not emit data footnote markers"
+    );
+}
+
+#[test]
+fn contract_fixture_v1_passes_all_expected_checks() {
+    let raw = include_str!("../fixtures/tabular-grounding-contract.v1.json");
+    let fixture: serde_json::Value = serde_json::from_str(raw).expect("valid contract fixture");
+    let md = fixture["markdown_sample"]
+        .as_str()
+        .expect("markdown_sample");
+    let expected = &fixture["expected_checks"];
+
+    let res = ground_markdown_tables(md).expect("contract markdown grounds");
+    assert_eq!(
+        expected["byte_spans_exact"].as_bool(),
+        Some(true),
+        "expected byte_spans_exact=true"
+    );
+    for cell in &res.cells {
+        assert_eq!(&md[cell.byte_start..cell.byte_end], cell.raw_text);
+    }
+
+    let reg_2023 = res
+        .cells
+        .iter()
+        .find(|c| c.row_index == 2 && c.col_index == 1)
+        .expect("regional 2023 cell");
+    assert_eq!(
+        reg_2023.header_path.len(),
+        expected["multi_header_path_depth"].as_u64().unwrap() as usize
+    );
+
+    let tok_2023 = res
+        .numeric_tokens
+        .iter()
+        .find(|t| t.row_index == 2 && t.col_index == 1)
+        .expect("regional 2023 token");
+    assert_eq!(
+        tok_2023.point_value,
+        expected["regional_2023_point"].as_f64()
+    );
+    let ci = expected["regional_2023_ci"].as_array().expect("ci array");
+    assert_eq!(tok_2023.lower, ci[0].as_f64());
+    assert_eq!(tok_2023.upper, ci[1].as_f64());
+
+    let fn_2023 = res
+        .footnotes
+        .iter()
+        .find(|f| f.row_index == 2 && f.col_index == 1 && f.symbol == "*")
+        .expect("2023 footnote");
+    assert_eq!(
+        serde_json::to_value(fn_2023.kind).unwrap(),
+        expected["regional_2023_footnote_kind"]
+    );
+
+    let fn_2024 = res
+        .footnotes
+        .iter()
+        .find(|f| f.row_index == 2 && f.col_index == 2 && f.symbol == "†")
+        .expect("2024 footnote");
+    assert_eq!(
+        serde_json::to_value(fn_2024.kind).unwrap(),
+        expected["regional_2024_footnote_kind"]
+    );
+
+    let loq = res
+        .numeric_tokens
+        .iter()
+        .find(|t| t.row_index == 3 && t.col_index == 1)
+        .expect("remote loq");
+    assert_eq!(
+        serde_json::to_value(loq.censoring_or_suppression).unwrap(),
+        expected["remote_loq_suppression"]
+    );
+
+    let np = res
+        .numeric_tokens
+        .iter()
+        .find(|t| t.row_index == 3 && t.col_index == 2)
+        .expect("remote np");
+    assert_eq!(
+        serde_json::to_value(np.censoring_or_suppression).unwrap(),
+        expected["remote_np_suppression"]
+    );
+}
+
+#[test]
 fn grounds_pdf_layout_tables_and_rejects_invalid_geometry_or_bounds() {
     let style = LayoutStyle {
         font_family: None,

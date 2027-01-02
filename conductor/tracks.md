@@ -11,10 +11,11 @@ Folder: `tracks/01-initial-neutral-extraction-split/`
 
 ## [~] Track: Independent release and downstream compatibility
 
-DTO hardening, release checklist, package checks, and downstream `sourceright`
-locked qualification (`sourceright#195` `b29648b1` consuming `citeweft` `a189f5ab`,
-26/26 CI green) are complete. External immutable release-tag publication
-remains an explicit release gate.
+`tabular` DTO hardening (`#[serde(deny_unknown_fields)]`), release checklist,
+package checks, and downstream `sourceright` `tabular` qualification
+(`sourceright#195` `b29648b1` consuming `citeweft` `a189f5ab`, 26/26 CI green)
+are complete. Full legacy DTO strictness audit, remaining Sourceright parser
+migration, and external immutable release-tag publication remain open gates.
 
 Folder: `tracks/02-independent-release-and-downstream-compatibility/`
 

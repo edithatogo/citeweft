@@ -9,7 +9,7 @@ GitHub issue: https://github.com/edithatogo/citeweft/issues/3
   compare representative logs and file hashes. Older Sourceright history is
   not claimed because the neutral files were previously untracked.
 - [ ] Publish an immutable candidate release with checksums and rollback notes.
-- [x] Migrate Sourceright adapters only after downstream compatibility proof. (`edithatogo/sourceright#195` merged at `b29648b11bd798183f586819e7234e1285cb332a`, pinning `citeweft` `a189f5abeafdb1b3bcfc805e97bbfdead7014846` with zero duplicate deps and 26/26 green CI.)
+- [ ] Migrate Sourceright adapters only after downstream compatibility proof. (`citeweft::tabular` consumption was qualified in `edithatogo/sourceright#195` at `b29648b11bd798183f586819e7234e1285cb332a` pinning `citeweft` `a189f5abeafdb1b3bcfc805e97bbfdead7014846` with zero duplicate deps and 26/26 green CI, and `citeweft::numeric_group` delegation was qualified earlier; full migration of remaining legacy Sourceright parsers remains open.)
 
 ## Bounded robustness candidate — 14 December 2026
 
