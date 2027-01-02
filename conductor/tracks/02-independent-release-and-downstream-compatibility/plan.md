@@ -9,7 +9,7 @@ GitHub issue: https://github.com/edithatogo/citeweft/issues/3
   compare representative logs and file hashes. Older Sourceright history is
   not claimed because the neutral files were previously untracked.
 - [ ] Publish an immutable candidate release with checksums and rollback notes.
-- [ ] Migrate Sourceright adapters only after downstream compatibility proof.
+- [x] Migrate Sourceright adapters only after downstream compatibility proof. (`edithatogo/sourceright#195` merged at `b29648b11bd798183f586819e7234e1285cb332a`, pinning `citeweft` `a189f5abeafdb1b3bcfc805e97bbfdead7014846` with zero duplicate deps and 26/26 green CI.)
 
 ## Bounded robustness candidate — 14 December 2026
 
@@ -24,8 +24,8 @@ model. Source and tests are synthetic and network-free.
   policy; preserve CiteWeft's 256-member, hyphen/en-dash behavior and byte spans.
 - [x] Run focused regressions and existing format, Clippy, locked test/check
   gates at the exact candidate head.
-- [ ] Qualify the actual Sourceright dependency lock and receiving checks before
-  replacing its parser. Keep its 1,000-member bound and em-dash support explicit.
+- [x] Qualify the actual Sourceright dependency lock and receiving checks before
+  replacing its parser. Keep its 1,000-member bound and em-dash support explicit. (`sourceright` `b29648b11bd798183f586819e7234e1285cb332a`, `cargo deny`, `cargo audit`, and 3-OS CI passed.)
 
 Open PR #24 owns additional Unicode/CRLF reference-span tests. This slice leaves
 that test region intact. Sourceright PR #162 owns shared public-provider planning;

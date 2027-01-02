@@ -9,10 +9,12 @@ Folder: `tracks/01-initial-neutral-extraction-split/`
 
 ---
 
-## [ ] Track: Independent release and downstream compatibility
+## [~] Track: Independent release and downstream compatibility
 
-Prove independent CI/security/package/release evidence and migrate downstream
-adapters only after an immutable candidate release and rollback plan.
+DTO hardening, release checklist, package checks, and downstream `sourceright`
+locked qualification (`sourceright#195` `b29648b1` consuming `citeweft` `a189f5ab`,
+26/26 CI green) are complete. External immutable release-tag publication
+remains an explicit release gate.
 
 Folder: `tracks/02-independent-release-and-downstream-compatibility/`
 
