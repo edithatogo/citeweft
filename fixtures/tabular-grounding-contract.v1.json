@@ -1,0 +1,19 @@
+{
+  "schema_version": "citeweft.tabular-grounding.v1",
+  "contract_consumers": [
+    "edithatogo/sourceright:111-quantitative-table-claim-provenance",
+    "edithatogo/searchright:44-tobac-living-evidence-transport",
+    "edithatogo/tobac:F01"
+  ],
+  "markdown_sample": "| Group | Prevalence | Prevalence |\n| Group | 2023 Estimate | 2024 Estimate |\n| --- | --- | --- |\n| Regional | 14.2% (95% CI 12.1–16.5) * | 11.8% (95% CI 9.9–13.9) † |\n| Remote | <LOQ | np |\n\n* High RSE (>25%); interpret with caution.\n† Series break due to survey redefinition.\nnp Not publishable due to small cell count.\n",
+  "expected_checks": {
+    "byte_spans_exact": true,
+    "multi_header_path_depth": 2,
+    "regional_2023_point": 14.2,
+    "regional_2023_ci": [12.1, 16.5],
+    "regional_2023_footnote_kind": "high_rse",
+    "regional_2024_footnote_kind": "series_break",
+    "remote_loq_suppression": "less_than_loq",
+    "remote_np_suppression": "not_publishable"
+  }
+}
