@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/citeweft/schemas/citeweft.tabular-grounding.v1.schema.json",
+  "title": "CiteWeft Tabular Grounding Result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_sha256",
+    "format",
+    "cells",
+    "numeric_tokens",
+    "footnotes"
+  ],
+  "properties": {
+    "schema_version": { "const": "citeweft.tabular-grounding.v1" },
+    "source_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "format": { "enum": ["markdown", "html", "pdf_layout"] },
+    "cells": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/cell" }
+    },
+    "numeric_tokens": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/numeric_token" }
+    },
+    "footnotes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/footnote" }
+    }
+  },
+  "$defs": {
+    "layout_box": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number", "minimum": 0 },
+        "height": { "type": "number", "minimum": 0 }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_index",
+        "row_index",
+        "col_index",
+        "header_path",
+        "raw_text",
+        "byte_start",
+        "byte_end",
+        "page_number",
+        "page_bbox"
+      ],
+      "properties": {
+        "table_index": { "type": "integer", "minimum": 0 },
+        "row_index": { "type": "integer", "minimum": 0 },
+        "col_index": { "type": "integer", "minimum": 0 },
+        "header_path": { "type": "array", "items": { "type": "string" } },
+        "raw_text": { "type": "string" },
+        "byte_start": { "type": "integer", "minimum": 0 },
+        "byte_end": { "type": "integer", "minimum": 0 },
+        "page_number": { "type": ["integer", "null"], "minimum": 1 },
+        "page_bbox": { "anyOf": [{ "$ref": "#/$defs/layout_box" }, { "type": "null" }] }
+      }
+    },
+    "numeric_token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_index",
+        "row_index",
+        "col_index",
+        "point_value",
+        "raw_number",
+        "lower",
+        "upper",
+        "confidence_level_pct",
+        "rse_pct",
+        "standard_error",
+        "unit_or_denominator",
+        "censoring_or_suppression",
+        "byte_start",
+        "byte_end"
+      ],
+      "properties": {
+        "table_index": { "type": "integer", "minimum": 0 },
+        "row_index": { "type": "integer", "minimum": 0 },
+        "col_index": { "type": "integer", "minimum": 0 },
+        "point_value": { "type": ["number", "null"] },
+        "raw_number": { "type": "string" },
+        "lower": { "type": ["number", "null"] },
+        "upper": { "type": ["number", "null"] },
+        "confidence_level_pct": { "type": ["number", "null"] },
+        "rse_pct": { "type": ["number", "null"] },
+        "standard_error": { "type": ["number", "null"] },
+        "unit_or_denominator": { "type": ["string", "null"] },
+        "censoring_or_suppression": {
+          "anyOf": [
+            { "enum": ["less_than_loq", "not_publishable", "not_available", "suppressed"] },
+            { "type": "null" }
+          ]
+        },
+        "byte_start": { "type": "integer", "minimum": 0 },
+        "byte_end": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "footnote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_index",
+        "row_index",
+        "col_index",
+        "symbol",
+        "kind",
+        "cell_byte_start",
+        "cell_byte_end",
+        "definition_text",
+        "definition_byte_start",
+        "definition_byte_end"
+      ],
+      "properties": {
+        "table_index": { "type": "integer", "minimum": 0 },
+        "row_index": { "type": "integer", "minimum": 0 },
+        "col_index": { "type": "integer", "minimum": 0 },
+        "symbol": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["caution", "high_rse", "suppression", "series_break", "general"] },
+        "cell_byte_start": { "type": "integer", "minimum": 0 },
+        "cell_byte_end": { "type": "integer", "minimum": 0 },
+        "definition_text": { "type": ["string", "null"] },
+        "definition_byte_start": { "type": ["integer", "null"], "minimum": 0 },
+        "definition_byte_end": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

@@ -943,3 +943,138 @@ pub fn ground_layout_tables(doc: &LayoutDocument) -> Result<TabularGroundingResu
         footnotes,
     })
 }
+
+pub const W3C_ANNOTATION_CONTEXT: &str = "http://www.w3.org/ns/anno.jsonld";
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct W3cTextPositionSelector {
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub start: usize,
+    pub end: usize,
+    pub exact: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct W3cAnnotationTarget {
+    pub source: String,
+    pub selector: W3cTextPositionSelector,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct W3cAnnotationBody {
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub value: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct W3cAnnotation {
+    pub id: String,
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub motivation: String,
+    pub body: W3cAnnotationBody,
+    pub target: W3cAnnotationTarget,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct W3cAnnotationPage {
+    #[serde(rename = "@context")]
+    pub context: String,
+    pub id: String,
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub items: Vec<W3cAnnotation>,
+}
+
+/// Project grounded numeric tokens and footnote links as a W3C Web Annotation Data Model page.
+///
+/// Exact byte offsets match the source UTF-8 slice indexed by `TableCellSpan`.
+pub fn to_w3c_web_annotations(
+    result: &TabularGroundingResult,
+    target_source_iri: &str,
+) -> W3cAnnotationPage {
+    let mut items = Vec::with_capacity(result.numeric_tokens.len() + result.footnotes.len());
+
+    for (idx, tok) in result.numeric_tokens.iter().enumerate() {
+        let exact = result
+            .cells
+            .iter()
+            .find(|c| {
+                c.table_index == tok.table_index
+                    && c.row_index == tok.row_index
+                    && c.col_index == tok.col_index
+            })
+            .map_or_else(|| tok.raw_number.clone(), |c| c.raw_text.clone());
+        let label = match (tok.point_value, tok.lower, tok.upper) {
+            (Some(p), Some(lo), Some(hi)) => format!("numeric:{p} [{lo}, {hi}]"),
+            (Some(p), _, _) => format!("numeric:{p}"),
+            _ => format!("numeric:{}", tok.raw_number),
+        };
+        items.push(W3cAnnotation {
+            id: format!("{target_source_iri}#numeric-{idx}"),
+            kind: "Annotation".to_owned(),
+            motivation: "describing".to_owned(),
+            body: W3cAnnotationBody {
+                kind: "TextualBody".to_owned(),
+                value: label,
+            },
+            target: W3cAnnotationTarget {
+                source: target_source_iri.to_owned(),
+                selector: W3cTextPositionSelector {
+                    kind: "TextPositionSelector".to_owned(),
+                    start: tok.byte_start,
+                    end: tok.byte_end,
+                    exact,
+                },
+            },
+        });
+    }
+
+    for (idx, f) in result.footnotes.iter().enumerate() {
+        let exact = result
+            .cells
+            .iter()
+            .find(|c| {
+                c.table_index == f.table_index
+                    && c.row_index == f.row_index
+                    && c.col_index == f.col_index
+            })
+            .map_or_else(|| f.symbol.clone(), |c| c.raw_text.clone());
+        let value = match &f.definition_text {
+            Some(def) => format!("footnote:{}:{def}", f.symbol),
+            None => format!("footnote:{}", f.symbol),
+        };
+        items.push(W3cAnnotation {
+            id: format!("{target_source_iri}#footnote-{idx}"),
+            kind: "Annotation".to_owned(),
+            motivation: "linking".to_owned(),
+            body: W3cAnnotationBody {
+                kind: "TextualBody".to_owned(),
+                value,
+            },
+            target: W3cAnnotationTarget {
+                source: target_source_iri.to_owned(),
+                selector: W3cTextPositionSelector {
+                    kind: "TextPositionSelector".to_owned(),
+                    start: f.cell_byte_start,
+                    end: f.cell_byte_end,
+                    exact,
+                },
+            },
+        });
+    }
+
+    W3cAnnotationPage {
+        context: W3C_ANNOTATION_CONTEXT.to_owned(),
+        id: format!("{target_source_iri}#tabular-grounding"),
+        kind: "AnnotationPage".to_owned(),
+        items,
+    }
+}
