@@ -6,7 +6,8 @@ use citeweft::layout::{
 };
 use citeweft::tabular::{
     FootnoteMarkerKind, MAX_TABULAR_INPUT_BYTES, SuppressionKind, TABULAR_GROUNDING_SCHEMA_VERSION,
-    TabularError, TabularFormat, ground_html_tables, ground_layout_tables, ground_markdown_tables,
+    TabularError, TabularFormat, W3C_ANNOTATION_CONTEXT, ground_html_tables, ground_layout_tables,
+    ground_markdown_tables, to_w3c_web_annotations,
 };
 
 #[test]
@@ -346,4 +347,46 @@ fn grounds_pdf_layout_tables_and_rejects_invalid_geometry_or_bounds() {
             limit: MAX_TABULAR_INPUT_BYTES
         })
     );
+}
+
+#[test]
+fn published_json_schemas_and_w3c_web_annotations_are_valid() {
+    for (name, raw) in [
+        (
+            "tabular-grounding",
+            include_str!("../schemas/citeweft.tabular-grounding.v1.schema.json"),
+        ),
+        (
+            "scholarly-document",
+            include_str!("../schemas/citeweft.scholarly-document.v1.schema.json"),
+        ),
+    ] {
+        let schema: serde_json::Value = serde_json::from_str(raw).expect(name);
+        assert_eq!(
+            schema["$schema"].as_str(),
+            Some("https://json-schema.org/draft/2020-12/schema"),
+            "{name} must declare Draft 2020-12"
+        );
+        assert!(schema["$id"].as_str().is_some_and(|s| !s.is_empty()));
+        assert!(schema["title"].as_str().is_some_and(|s| !s.is_empty()));
+    }
+
+    let md =
+        "| Area | Rate |\n| --- | --- |\n| North | 12.4% (95% CI 10.0–15.0) * |\n\n* Caution.\n";
+    let res = ground_markdown_tables(md).expect("valid markdown");
+    let iri = format!("urn:sha256:{}", res.source_sha256);
+    let page = to_w3c_web_annotations(&res, &iri);
+    assert_eq!(page.context, W3C_ANNOTATION_CONTEXT);
+    assert_eq!(page.kind, "AnnotationPage");
+    assert_eq!(
+        page.items.len(),
+        res.numeric_tokens.len() + res.footnotes.len()
+    );
+    for item in &page.items {
+        assert_eq!(item.kind, "Annotation");
+        assert_eq!(item.target.source, iri);
+        let sel = &item.target.selector;
+        assert_eq!(sel.kind, "TextPositionSelector");
+        assert_eq!(&md[sel.start..sel.end], sel.exact);
+    }
 }
