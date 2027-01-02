@@ -601,11 +601,105 @@ fn parse_colspan(attrs: &str) -> usize {
     1
 }
 
+fn record_footnote_def_line(
+    raw: &str,
+    abs_offset: usize,
+    raw_len: usize,
+    defs: &mut BTreeMap<String, (String, usize, usize)>,
+) {
+    let seg = &raw[abs_offset..abs_offset + raw_len];
+    let trimmed = seg.trim_end_matches(['\r', '\n']);
+    let lead_ws = trimmed.len() - trimmed.trim_start().len();
+    let body = trimmed.trim_start();
+    for sym in ["*", "†", "‡", "§", "<LOQ", "np", "n.a."] {
+        if let Some(rest) = body.strip_prefix(sym) {
+            let is_def = rest.starts_with(':')
+                || rest.starts_with(' ')
+                || rest.starts_with(')')
+                || rest.starts_with('.');
+            if is_def && !body.starts_with('|') {
+                let clean = rest
+                    .trim_start_matches([':', ' ', ')', '.'])
+                    .trim()
+                    .to_owned();
+                let start = abs_offset + lead_ws;
+                let end = abs_offset + trimmed.len();
+                defs.entry(sym.to_owned()).or_insert((clean, start, end));
+                break;
+            }
+        }
+    }
+}
+
+fn collect_html_footnote_defs(raw: &str, lower: &str) -> BTreeMap<String, (String, usize, usize)> {
+    let mut defs = BTreeMap::new();
+
+    // Scan cell text inside any <tfoot>...</tfoot> sections
+    let mut search = 0usize;
+    while let Some(rel_fs) = lower[search..].find("<tfoot") {
+        let fstart = search + rel_fs;
+        let Some(rel_fgt) = lower[fstart..].find('>') else {
+            break;
+        };
+        let fbody = fstart + rel_fgt + 1;
+        let Some(rel_fend) = lower[fbody..].find("</tfoot>") else {
+            break;
+        };
+        let fend = fbody + rel_fend;
+        let f_lower = &lower[fbody..fend];
+        let mut c_search = 0usize;
+        while c_search < f_lower.len() {
+            let next_th = f_lower[c_search..].find("<th").map(|p| (p, "</th>"));
+            let next_td = f_lower[c_search..].find("<td").map(|p| (p, "</td>"));
+            let (rel_c, close_tag) = match (next_th, next_td) {
+                (Some(a), Some(b)) => {
+                    if a.0 <= b.0 {
+                        a
+                    } else {
+                        b
+                    }
+                }
+                (Some(a), None) => a,
+                (None, Some(b)) => b,
+                (None, None) => break,
+            };
+            let cstart = c_search + rel_c;
+            let Some(rel_cgt) = f_lower[cstart..].find('>') else {
+                break;
+            };
+            let body_start = cstart + rel_cgt + 1;
+            let Some(rel_cend) = f_lower[body_start..].find(close_tag) else {
+                break;
+            };
+            let abs_start = fbody + body_start;
+            let abs_end = fbody + body_start + rel_cend;
+            let mut line_off = abs_start;
+            for line in raw[abs_start..abs_end].split_inclusive('\n') {
+                record_footnote_def_line(raw, line_off, line.len(), &mut defs);
+                line_off += line.len();
+            }
+            c_search = body_start + rel_cend + close_tag.len();
+        }
+        search = fend + "</tfoot>".len();
+    }
+
+    // Scan trailing lines after the last </table>
+    if let Some(last_close) = lower.rfind("</table>") {
+        let mut line_off = last_close + "</table>".len();
+        for line in raw[line_off..].split_inclusive('\n') {
+            record_footnote_def_line(raw, line_off, line.len(), &mut defs);
+            line_off += line.len();
+        }
+    }
+
+    defs
+}
+
 /// Ground HTML `<table>` elements into exact UTF-8 byte spans, numeric tokens, and footnote links.
 pub fn ground_html_tables(raw: &str) -> Result<TabularGroundingResult, TabularError> {
     check_bounds(raw)?;
     let lower = raw.to_ascii_lowercase();
-    let defs = BTreeMap::new();
+    let defs = collect_html_footnote_defs(raw, &lower);
     let mut cells = Vec::new();
     let mut numeric_tokens = Vec::new();
     let mut footnotes = Vec::new();
@@ -621,11 +715,27 @@ pub fn ground_html_tables(raw: &str) -> Result<TabularGroundingResult, TabularEr
         let t_slice = &raw[tstart..tend];
         let t_lower = &lower[tstart..tend];
 
+        let tfoot_ranges: Vec<(usize, usize)> = {
+            let mut ranges = Vec::new();
+            let mut fs = 0usize;
+            while let Some(rel_s) = t_lower[fs..].find("<tfoot") {
+                let s = fs + rel_s;
+                let Some(rel_e) = t_lower[s..].find("</tfoot>") else {
+                    break;
+                };
+                let e = s + rel_e + "</tfoot>".len();
+                ranges.push((s, e));
+                fs = e;
+            }
+            ranges
+        };
+
         let mut headers_by_col: Vec<Vec<String>> = Vec::new();
         let mut row_search = 0usize;
         let mut row_index = 0usize;
         while let Some(rel_rstart) = t_lower[row_search..].find("<tr") {
             let rstart = row_search + rel_rstart;
+            let in_tfoot = tfoot_ranges.iter().any(|&(s, e)| rstart >= s && rstart < e);
             let Some(rel_rgt) = t_lower[rstart..].find('>') else {
                 break;
             };
@@ -673,7 +783,7 @@ pub fn ground_html_tables(raw: &str) -> Result<TabularGroundingResult, TabularEr
                 let abs_end = tstart + rbody_start + body_end - rtrim;
                 let cell_text = raw[abs_start..abs_end].to_owned();
 
-                if is_header {
+                if is_header && !in_tfoot {
                     if headers_by_col.len() < col_index + colspan {
                         headers_by_col.resize_with(col_index + colspan, Vec::new);
                     }
@@ -692,7 +802,7 @@ pub fn ground_html_tables(raw: &str) -> Result<TabularGroundingResult, TabularEr
                     page_number: None,
                     page_bbox: None,
                 };
-                if !is_header {
+                if !is_header && !in_tfoot {
                     extract_cell_tokens_and_footnotes(
                         &cell,
                         &defs,
