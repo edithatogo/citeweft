@@ -7,7 +7,7 @@ use citeweft::tabular::{
 
 #[test]
 fn tabular_dto_roundtrips_and_rejects_unknown_fields() {
-    let md = "| Region | Rate |\n| --- | --- |\n| Cairns — FNQ | 12.3% (95% CI 10.0–14.8) * |\r\n\n* Caution.\r\n";
+    let md = "| Region | Rate |\n| --- | --- |\n| North — Regional | 12.3% (95% CI 10.0–14.8) * |\r\n\n* Caution.\r\n";
     let res = ground_markdown_tables(md).expect("valid crlf markdown");
     let json = serde_json::to_string(&res).expect("serialize");
     let back: TabularGroundingResult = serde_json::from_str(&json).expect("deserialize");
