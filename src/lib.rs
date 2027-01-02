@@ -10,3 +10,4 @@ pub mod layout;
 pub mod numeric_callout;
 pub mod reference_model;
 pub mod routing;
+pub mod tabular;

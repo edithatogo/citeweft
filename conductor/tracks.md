@@ -18,10 +18,11 @@ Folder: `tracks/02-independent-release-and-downstream-compatibility/`
 
 ---
 
-## [ ] Track: Tabular numeric and footnote span grounding
+## [x] Track: Tabular numeric and footnote span grounding
 
-Extend neutral document-layout extraction with deterministic table-cell coordinates,
-numeric point/interval tokens, and footnote/caution-marker span linkage for
-downstream `sourceright`, `searchright`, and `tobac` evidence pipelines.
+Implemented neutral `src/tabular.rs` (`TableCellSpan`, `NumericIntervalToken`,
+`FootnoteMarkerLink`) with Markdown, HTML, and PDF-layout token grounding,
+exact UTF-8 byte spans, `fixtures/tabular-grounding-contract.v1.json`, and
+integration tests.
 
 Folder: `tracks/03-tabular-numeric-span-grounding/`
